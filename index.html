@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>프라임 피트니스 | 12개 지점 통합 플랫폼</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <p class="badge">POHANG · GYEONGJU MULTI-BRANCH FITNESS</p>
+      <h1>12개 지점, 가까운 거리, 지역 최상위 고급 머신</h1>
+      <p>
+        포항·경주 생활권 안에서 이동 부담은 줄이고, 프리미엄~스탠다드급 지점 선택은 넓혔습니다.
+        혼잡도 기반 실시간 이용 추천까지 한 번에 확인하세요.
+      </p>
+      <div class="hero__cta">
+        <a href="#branches" class="btn btn--primary">지점 빠른 선택</a>
+        <a href="#occupancy" class="btn btn--ghost">실시간 혼잡도</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="branches" class="section">
+      <div class="section__head">
+        <h2>1) 12개 지점 홈 레이아웃</h2>
+        <p>2번·5번 핵심 서비스는 홈에서도 즉시 노출, 나머지는 지점 선택 시 상세 확인.</p>
+      </div>
+      <div id="branchGrid" class="branch-grid"></div>
+    </section>
+
+    <section id="occupancy" class="section section--split">
+      <article class="card">
+        <h2>2) 실시간 운동 인원 시각화</h2>
+        <p>
+          키오스크 API 연결 시 실시간 데이터 반영, 미연동 시 센서/입퇴장 로그 기반 대체 연동을 사용합니다.
+        </p>
+        <div class="api-status" id="apiStatus">키오스크 API 상태 점검 중...</div>
+        <div class="filters">
+          <label><input type="radio" name="crowd" value="quiet" checked /> 조용한 시간 선호</label>
+          <label><input type="radio" name="crowd" value="active" /> 활기 있는 시간 선호</label>
+        </div>
+        <p id="recommendation" class="recommendation"></p>
+      </article>
+
+      <article class="card">
+        <h3>시간대별 추천 로직</h3>
+        <ul>
+          <li>조용한 시간: 각 지점 혼잡도 하위 30% 구간 추천</li>
+          <li>활기 있는 시간: 각 지점 혼잡도 상위 30% 구간 추천</li>
+          <li>가까운 지점 우선 정렬: 포항·경주 생활권 거리 가중치 적용</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="equipment" class="section">
+      <div class="section__head">
+        <h2>3) 지점별 기구 현황 시각화</h2>
+      </div>
+      <div id="equipmentList" class="equipment-list"></div>
+    </section>
+
+    <section id="location" class="section">
+      <div class="section__head">
+        <h2>4) 지점 상세 위치</h2>
+      </div>
+      <div id="locationList" class="location-list"></div>
+    </section>
+
+    <section id="notices" class="section section--split">
+      <article class="card">
+        <h2>5) 전 지점 공통 공지</h2>
+        <ul id="globalNotices"></ul>
+      </article>
+      <article class="card">
+        <h2>지점별 공지</h2>
+        <ul id="branchNotices"></ul>
+      </article>
+    </section>
+
+    <section id="contacts" class="section">
+      <div class="section__head">
+        <h2>6) 지점·시간대별 담당자 연락처</h2>
+      </div>
+      <div id="contactTable"></div>
+    </section>
+
+    <section id="extra" class="section section--split">
+      <article class="card">
+        <h2>기타/추가</h2>
+        <ul>
+          <li>각 지점 입구·데스크에 모바일 접속 QR(바코드) 배치</li>
+          <li>인스타 포스팅 업로드 시 웹 주소 자동 포함 템플릿 운영</li>
+        </ul>
+      </article>
+      <article class="card qr-card">
+        <h3>모바일 접속 QR</h3>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://primefitness-12branches.kr" alt="웹 접속 QR 코드" />
+        <p>웹 주소: https://primefitness-12branches.kr</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
